@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>AI Smart Farmer</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="page">
+	<div class="shell">
+		<header class="topbar glass">
+			<div class="topbar-left">
+				<p class="badge">Agri_Nova_AI</p>
+				<h1>Smart Farming Control Center</h1>
+				<p class="subtitle">Disease detection, irrigation intelligence, and market prediction in one dashboard.</p>
+				<div class="helper-row">
+					<span class="helper-chip">Fast</span>
+					<span class="helper-chip">Simple</span>
+					<span class="helper-chip">Farmer Friendly</span>
+				</div>
+			</div>
+			<nav class="top-nav" aria-label="Main">
+				<a href="#authSection">Auth</a>
+				<a href="#dashboardSection">Modules</a>
+			</nav>
+			<div id="userBox" class="user-box hidden">
+				<span id="welcomeUser"></span>
+				<button class="danger-btn" onclick="logout()">Logout</button>
+			</div>
+		</header>
+
+		<section class="status-strip glass" aria-live="polite">
+			<div class="status-item">
+				<span class="dot online"></span>
+				<span>Frontend Ready</span>
+			</div>
+			<div class="status-item" id="backendStatus">
+				<span class="dot checking"></span>
+				<span>Checking Backend...</span>
+			</div>
+			<div class="status-item">
+				<span class="dot secure"></span>
+				<span>Login Protected APIs</span>
+			</div>
+		</section>
+
+		<section id="authSection" class="panel auth-panel">
+			<div class="panel-header">
+				<h2>Login System</h2>
+				<p class="panel-subtitle">Create an account once, then sign in to use all modules.</p>
+			</div>
+			<div class="auth-grid">
+				<div class="auth-card">
+					<h3>Register</h3>
+					<p class="field-hint">Use at least 3 characters for username.</p>
+					<input id="registerUsername" type="text" placeholder="username">
+					<input id="registerPassword" type="password" placeholder="password">
+					<button id="registerBtn" onclick="registerUser()">Create Account</button>
+				</div>
+				<div class="auth-card">
+					<h3>Login</h3>
+					<p class="field-hint">After login, dashboard modules will appear below.</p>
+					<input id="loginUsername" type="text" placeholder="username">
+					<input id="loginPassword" type="password" placeholder="password">
+					<button id="loginBtn" onclick="loginUser()">Sign In</button>
+				</div>
+			</div>
+			<p id="authResult" class="message"></p>
+		</section>
+
+		<section id="dashboardSection" class="hidden" aria-label="Feature Modules">
+			<div class="helper-grid">
+				<div class="helper-item"><strong>1.</strong> Upload a leaf image for disease detection.</div>
+				<div class="helper-item"><strong>2.</strong> Enter city for irrigation recommendation.</div>
+				<div class="helper-item"><strong>3.</strong> Enter month to see predicted price trend.</div>
+			</div>
+			<div class="grid">
+				<article class="panel">
+					<div class="panel-header">
+						<h2>Disease Model</h2>
+						<span class="panel-icon">🌿</span>
+					</div>
+					<p class="panel-subtitle">Supported: blight, healthy, powdery, rust</p>
+					<label for="image" class="input-label">Leaf Image</label>
+					<input type="file" id="image" accept="image/*">
+					<button id="diseaseBtn" onclick="uploadDisease()">Detect Disease</button>
+					<p id="diseaseResult" class="message"></p>
+				</article>
+
+				<article class="panel">
+					<div class="panel-header">
+						<h2>Irrigation Advice</h2>
+						<span class="panel-icon">💧</span>
+					</div>
+					<p class="panel-subtitle">Get a recommendation by city weather conditions.</p>
+					<label for="city" class="input-label">City</label>
+					<input type="text" id="city" placeholder="e.g. Chennai">
+					<button id="irrigationBtn" onclick="getIrrigation()">Get Irrigation Advice</button>
+					<p id="irrigationResult" class="message"></p>
+				</article>
+
+				<article class="panel">
+					<div class="panel-header">
+						<h2>Market Prediction</h2>
+						<span class="panel-icon">📈</span>
+					</div>
+					<p class="panel-subtitle">Predict crop price by month (1-12).</p>
+					<label for="month" class="input-label">Month</label>
+					<input type="number" id="month" min="1" max="12" placeholder="1 to 12">
+					<button id="marketBtn" onclick="getMarketPrice()">Predict Price</button>
+					<p id="marketResult" class="message"></p>
+				</article>
+			</div>
+		</section>
+
+		<footer class="footer glass">
+			<p>Agri_Nova_AI platform for faster farm decisions.</p>
+		</footer>
+	</div>
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
